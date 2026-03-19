@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AutoParts Rwanda — قطع غيار وإكسسوار السيارات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#060a12; --bg2:#0b1220; --bg3:#101828;
+  --cyan:#00d4ff; --purple:#7c3aed; --green:#22c55e;
+  --wa:#25d366; --orange:#f97316; --red:#ef4444;
+  --gold:#f59e0b; --pink:#ec4899;
+  --text:#e8eaf0; --muted:#6b7280; --border:rgba(255,255,255,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--cyan)33;border-radius:3px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(6,10,18,.92);border-bottom:1px solid var(--border);backdrop-filter:blur(20px);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.nav-logo-text{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.nav-link{padding:7px 14px;border-radius:20px;font-size:12px;font-family:'Cairo',sans-serif;cursor:pointer;transition:all .2s;border:1px solid transparent;background:transparent;color:var(--muted);text-decoration:none;display:inline-block}
+.nav-link:hover,.nav-link.active{color:var(--cyan);border-color:rgba(0,212,255,.3);background:rgba(0,212,255,.08)}
+.nav-wa{padding:8px 16px;border-radius:20px;background:rgba(37,211,102,.15);border:1px solid rgba(37,211,102,.35);color:var(--wa);font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:6px;transition:all .2s;font-family:'Cairo',sans-serif}
+.nav-wa:hover{background:rgba(37,211,102,.25)}
+
+/* ── SECTIONS ── */
+section{min-height:100vh;padding:100px 24px 60px;max-width:1100px;margin:0 auto}
+.section-hidden{display:none!important}
+
+/* ── HERO ── */
+#hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:120px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(0,212,255,.08) 0%,transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(124,58,237,.06) 0%,transparent 50%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:20px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.25);color:var(--cyan);font-size:12px;margin-bottom:24px;animation:fadeUp .6s ease both}
+.hero-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(32px,6vw,64px);font-weight:800;line-height:1.15;margin-bottom:20px;animation:fadeUp .6s .1s ease both}
+.hero-title span{background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:clamp(14px,2vw,18px);color:var(--muted);max-width:560px;line-height:1.8;margin-bottom:36px;animation:fadeUp .6s .2s ease both}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:fadeUp .6s .3s ease both}
+.btn-primary{padding:13px 28px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--purple));border:none;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;transition:all .2s;text-decoration:none;display:inline-block}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,212,255,.3)}
+.btn-outline{padding:13px 28px;border-radius:12px;background:transparent;border:1px solid var(--border);color:var(--text);font-size:14px;font-weight:600;cursor:pointer;font-family:'Cairo',sans-serif;transition:all .2s;text-decoration:none;display:inline-block}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap;justify-content:center;margin-top:52px;animation:fadeUp .6s .4s ease both}
+.hero-stat{text-align:center}
+.hero-stat-num{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--cyan)}
+.hero-stat-label{font-size:12px;color:var(--muted);margin-top:2px}
+.hero-cars{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:32px;animation:fadeUp .6s .5s ease both}
+.hero-car-tag{padding:5px 14px;border-radius:20px;background:var(--bg3);border:1px solid var(--border);font-size:11px;color:var(--muted)}
+
+/* ── HOW IT WORKS ── */
+#how{padding:100px 24px 60px}
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px}
+.how-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:22px;transition:all .3s}
+.how-card:hover{transform:translateY(-4px);border-color:rgba(0,212,255,.25)}
+.how-num{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;margin-bottom:14px;flex-shrink:0}
+.how-icon{font-size:28px;margin-bottom:12px}
+.how-title{font-weight:700;font-size:15px;margin-bottom:8px}
+.how-desc{color:var(--muted);font-size:13px;line-height:1.8}
+.flow-arrow{display:flex;align-items:center;justify-content:center;gap:8px;margin:28px 0;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.flow-step{padding:8px 16px;border-radius:20px;background:var(--bg3);border:1px solid var(--border);font-size:12px;white-space:nowrap}
+.flow-step.active{background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.3);color:var(--cyan)}
+
+/* ── CATALOG ── */
+#catalog{padding:100px 24px 60px}
+.cat-filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:20px}
+.cat-filter{padding:7px 15px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:12px;font-family:'Cairo',sans-serif;cursor:pointer;transition:all .2s;white-space:nowrap}
+.cat-filter.on{background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.3);color:var(--cyan)}
+.cat-controls{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.cat-search{flex:1;min-width:160px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:9px 14px;color:var(--text);font-size:13px;font-family:'Cairo',sans-serif;direction:rtl}
+.cat-search:focus{outline:none;border-color:rgba(0,212,255,.4)}
+.cat-select{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--text);font-size:12px;font-family:'Cairo',sans-serif;cursor:pointer}
+.cat-select:focus{outline:none}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.product-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:all .25s;animation:fadeUp .4s ease both}
+.product-card:hover{transform:translateY(-5px);border-color:rgba(0,212,255,.3);box-shadow:0 12px 40px rgba(0,212,255,.08)}
+.product-img{height:155px;background:var(--bg);position:relative;overflow:hidden}
+.product-img svg{width:100%;height:100%}
+.product-badge{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);color:var(--gold);font-size:10px;padding:3px 9px;border-radius:20px;font-weight:700}
+.product-margin{display:none}
+.product-body{padding:13px}
+.product-name{font-size:13px;font-weight:700;color:#f0f0f0;margin-bottom:5px;line-height:1.4}
+.product-stars{color:var(--gold);font-size:11px}
+.product-sold{color:var(--muted);font-size:10px;margin-right:6px}
+.product-cars{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
+.product-car-tag{font-size:9px;color:var(--cyan);background:rgba(0,212,255,.08);padding:2px 7px;border-radius:10px}
+.product-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.product-price{color:var(--green);font-size:15px;font-weight:900}
+.product-price-sub{color:var(--muted);font-size:9px}
+.product-actions{display:flex;gap:6px}
+.btn-wa-sm{padding:6px 9px;border-radius:8px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.3);color:var(--wa);font-size:11px;cursor:pointer;font-family:'Cairo',sans-serif;transition:all .15s;text-decoration:none;display:flex;align-items:center}
+.btn-wa-sm:hover{background:rgba(37,211,102,.22)}
+.btn-add{padding:6px 11px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;border:none;transition:all .15s;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#fff}
+.btn-add.added{background:rgba(34,197,94,.2);color:var(--green)}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:#0b1220;border:1px solid rgba(0,212,255,.2);border-radius:20px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;transform:translateY(20px);transition:transform .3s}
+.modal-overlay.open .modal-box{transform:translateY(0)}
+.modal-img{height:200px;background:var(--bg);border-radius:20px 20px 0 0;overflow:hidden;position:relative}
+.modal-img svg{width:100%;height:100%}
+.modal-body{padding:22px}
+.modal-close{position:absolute;bottom:14px;left:14px;background:rgba(0,0,0,.6);border:none;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center}
+.spec-tag{display:inline-block;padding:4px 12px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:20px;color:#ccc;font-size:11px;margin:3px}
+.delivery-bar{display:flex;justify-content:space-between;align-items:center;padding:11px 15px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:11px;margin:14px 0}
+.modal-actions{display:flex;gap:10px;margin-top:16px}
+.btn-ali{flex:1;padding:11px;border-radius:11px;background:rgba(255,165,0,.12);border:1px solid rgba(255,165,0,.3);color:var(--orange);font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center;font-family:'Cairo',sans-serif;transition:all .2s;display:block}
+.btn-ali:hover{background:rgba(255,165,0,.22)}
+.btn-order{flex:1;padding:11px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--purple));border:none;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;transition:all .2s}
+.btn-order:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,212,255,.3)}
+
+/* ── CHAT ── */
+#chat{padding:100px 24px 60px;display:flex;flex-direction:column;align-items:center}
+.chat-wrap{width:100%;max-width:680px}
+.chat-wa-banner{display:flex;align-items:center;gap:14px;padding:14px 18px;background:rgba(37,211,102,.07);border:1px solid rgba(37,211,102,.22);border-radius:14px;margin-bottom:14px;text-decoration:none;transition:all .2s}
+.chat-wa-banner:hover{background:rgba(37,211,102,.12)}
+.chat-box{background:var(--bg2);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.chat-header{padding:13px 17px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.chat-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.chat-msgs{height:400px;overflow-y:auto;padding:16px}
+.chat-msg{display:flex;margin-bottom:12px;animation:fadeUp .3s ease}
+.chat-msg.user{flex-direction:row-reverse}
+.chat-bubble{max-width:78%;padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.75;white-space:pre-wrap}
+.chat-bubble.bot{background:rgba(255,255,255,.05);border:1px solid var(--border);color:#e8e8e8}
+.chat-bubble.user{background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2);color:#e8e8e8}
+.chat-icon{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.chat-icon.bot{background:linear-gradient(135deg,var(--cyan),var(--purple));margin-left:7px}
+.chat-icon.user{background:rgba(255,255,255,.08);margin-right:7px}
+.typing-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);display:inline-block;animation:bounce 1.2s infinite}
+.chat-quick{padding:9px 14px;border-top:1px solid var(--border);display:flex;gap:6px;flex-wrap:wrap}
+.quick-btn{padding:5px 11px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);font-size:11px;cursor:pointer;font-family:'Cairo',sans-serif;transition:all .15s}
+.quick-btn:hover{border-color:rgba(0,212,255,.3);color:var(--cyan)}
+.chat-input-row{padding:12px 14px;border-top:1px solid var(--border);display:flex;gap:9px}
+.chat-input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;padding:9px 14px;color:var(--text);font-size:13px;font-family:'Cairo',sans-serif;direction:rtl}
+.chat-input:focus{outline:none;border-color:rgba(0,212,255,.4)}
+.chat-send{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--purple));border:none;color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.chat-send:hover{transform:scale(1.05)}
+.chat-send:disabled{opacity:.4;cursor:not-allowed}
+
+/* ── CART ── */
+#cart-section{padding:100px 24px 60px}
+.cart-wrap{max-width:620px;margin:0 auto}
+.cart-item{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:13px 15px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.cart-thumb{width:58px;height:58px;border-radius:10px;background:var(--bg);overflow:hidden;flex-shrink:0}
+.cart-thumb svg{width:100%;height:100%}
+.cart-empty{text-align:center;padding:60px;color:var(--muted)}
+.cart-summary{background:rgba(34,197,94,.05);border:1px solid rgba(34,197,94,.18);border-radius:14px;padding:20px;margin-top:14px}
+
+/* ── SECTION HEADINGS ── */
+.section-tag{display:inline-block;padding:5px 14px;border-radius:20px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2);color:var(--cyan);font-size:11px;font-weight:700;margin-bottom:12px}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(22px,4vw,36px);font-weight:800;margin-bottom:10px}
+.section-title span{background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.section-sub{color:var(--muted);font-size:14px;max-width:500px;line-height:1.8}
+
+/* ── CHAT FLOAT ── */
+.chat-float{position:fixed;bottom:24px;left:24px;z-index:500;display:flex;gap:10px;flex-direction:column;align-items:flex-start}
+.float-btn{width:52px;height:52px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;transition:all .2s;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.float-btn:hover{transform:scale(1.1)}
+.float-wa{background:#25d366}
+.float-chat{background:linear-gradient(135deg,var(--cyan),var(--purple))}
+.float-tooltip{background:var(--bg2);border:1px solid var(--border);padding:5px 12px;border-radius:20px;font-size:11px;color:var(--text);white-space:nowrap}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(0,212,255,.2)}50%{box-shadow:0 0 40px rgba(0,212,255,.4)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  nav{padding:10px 16px}
+  section{padding:90px 16px 50px}
+  .hero-stats{gap:20px}
+  .products-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+}
+
+/* ── FOOTER ── */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--muted);font-size:13px}
+footer a{color:var(--cyan);text-decoration:none}
+.footer-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<!-- ══════ NAV ══════ -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">🚗</div>
+    <div>
+      <div class="nav-logo-text">AutoParts Rwanda</div>
+      <div style="font-size:9px;color:var(--green);display:flex;align-items:center;gap:4px"><span style="width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 2s infinite"></span>مفتوح 24/7</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a class="nav-link active" onclick="showSection('hero')">الرئيسية</a>
+    <a class="nav-link" onclick="showSection('how')">كيف يعمل؟</a>
+    <a class="nav-link" onclick="showSection('catalog')">الكتالوج</a>
+    <a class="nav-link" onclick="showSection('chat')">تحدث معنا</a>
+    <a class="nav-link" onclick="showSection('cart-section')">🛒 <span id="cart-count"></span></a>
+    <a class="nav-wa" id="wa-main" href="#" target="_blank">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</nav>
+
+<!-- ══════ HERO ══════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge"><span class="hero-badge-dot"></span>نستورد مباشرة من الصين · أسعار تنافسية</div>
+  <h1 class="hero-title">قطع الغيار والإكسسوار<br/><span>بأسعار المصنع</span></h1>
+  <p class="hero-sub">نوصّل لكيغالي وجميع أنحاء رواندا · دفع MTN MoMo · ضمان استرجاع كامل</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="showSection('catalog')">🏪 تصفح الكتالوج</button>
+    <button class="btn-outline" onclick="showSection('chat')">💬 تحدث مع المساعد</button>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">21+</div><div class="hero-stat-label">منتج متوفر</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">✔ ضمان</div><div class="hero-stat-label">استرجاع كامل</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">15–25</div><div class="hero-stat-label">يوم تسليم</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">24/7</div><div class="hero-stat-label">دعم فوري</div></div>
+  </div>
+  <div class="hero-cars">
+    <span class="hero-car-tag">🚗 Toyota Corolla</span>
+    <span class="hero-car-tag">🛻 Toyota Hilux</span>
+    <span class="hero-car-tag">🚙 Suzuki Ertiga</span>
+    <span class="hero-car-tag">🏎 Hyundai Sonata</span>
+    <span class="hero-car-tag">+ المزيد</span>
+  </div>
+</section>
+
+<!-- ══════ HOW IT WORKS ══════ -->
+<section id="how" class="section-hidden">
+  <div class="section-tag">⚙️ طريقة العمل</div>
+  <h2 class="section-title">كيف يعمل <span>الأوتوميشن؟</span></h2>
+  <p class="section-sub">من اللحظة التي يشوف فيها الزبون المنتج حتى يستلمه على بابه</p>
+
+  <div class="flow-arrow" style="margin-top:28px">
+    <span class="flow-step active">الزبون يشوف إعلان</span>
+    <span style="color:var(--muted)">←</span>
+    <span class="flow-step active">يزور الموقع</span>
+    <span style="color:var(--muted)">←</span>
+    <span class="flow-step active">يختار المنتج</span>
+    <span style="color:var(--muted)">←</span>
+    <span class="flow-step active">يدفع MTN MoMo</span>
+    <span style="color:var(--muted)">←</span>
+    <span class="flow-step active">يستلم خلال 25 يوم</span>
+  </div>
+
+  <h3 style="font-size:15px;color:var(--cyan);margin:32px 0 16px">👤 للزبون — 4 خطوات فقط</h3>
+  <div class="how-grid">
+    <div class="how-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><div class="how-num">1</div><div class="how-icon" style="margin:0">🔍</div></div>
+      <div class="how-title">تصفّح الكتالوج</div>
+      <div class="how-desc">اختر القطعة المناسبة لسيارتك من أكثر من 21 منتج مع الأسعار الواضحة</div>
+    </div>
+    <div class="how-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><div class="how-num">2</div><div class="how-icon" style="margin:0">💬</div></div>
+      <div class="how-title">تواصل معنا</div>
+      <div class="how-desc">أرسل رسالة على WhatsApp أو تحدث مع المساعد الذكي — رد فوري 24/7</div>
+    </div>
+    <div class="how-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><div class="how-num">3</div><div class="how-icon" style="margin:0">📱</div></div>
+      <div class="how-title">ادفع على MTN MoMo</div>
+      <div class="how-desc">100% مقدماً — تأكيد فوري برسالة نصية بعد استلام الدفع</div>
+    </div>
+    <div class="how-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><div class="how-num">4</div><div class="how-icon" style="margin:0">🚢</div></div>
+      <div class="how-title">استلم طلبك</div>
+      <div class="how-desc">نطلب القطعة من الصين وتصلك مباشرة لعنوانك في رواندا خلال 15–25 يوم</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;color:var(--purple);margin:36px 0 16px">⚙️ النظام — 95% أوتوماتيك</h3>
+  <div class="how-grid">
+    <div class="how-card" style="border-color:rgba(124,58,237,.2)">
+      <div class="how-icon">🤖</div>
+      <div class="how-title">شات ذكي تلقائي</div>
+      <div class="how-desc">يرد على الزبائن 24/7 بالعربي والإنجليزي، يشرح الأسعار، يأخذ بيانات الطلب</div>
+      <div style="margin-top:10px;padding:5px 10px;background:rgba(34,197,94,.1);border-radius:20px;display:inline-block;font-size:11px;color:var(--green)">🤖 تلقائي 100%</div>
+    </div>
+    <div class="how-card" style="border-color:rgba(124,58,237,.2)">
+      <div class="how-icon">📱</div>
+      <div class="how-title">استقبال الدفع</div>
+      <div class="how-desc">MTN MoMo يرسلك إشعار فوري من أي مكان في العالم عند دفع الزبون</div>
+      <div style="margin-top:10px;padding:5px 10px;background:rgba(34,197,94,.1);border-radius:20px;display:inline-block;font-size:11px;color:var(--green)">🤖 تلقائي 100%</div>
+    </div>
+    <div class="how-card" style="border-color:rgba(124,58,237,.2)">
+      <div class="how-icon">🛒</div>
+      <div class="how-title">الطلب من AliExpress</div>
+      <div class="how-desc">الخطوة الوحيدة اليدوية — تطلب القطعة وتحط عنوان الزبون في رواندا (3 دقائق)</div>
+      <div style="margin-top:10px;padding:5px 10px;background:rgba(249,115,22,.1);border-radius:20px;display:inline-block;font-size:11px;color:var(--orange)">✋ يدوي 3 دقائق</div>
+    </div>
+    <div class="how-card" style="border-color:rgba(124,58,237,.2)">
+      <div class="how-icon">🚢</div>
+      <div class="how-title">الشحن والتسليم</div>
+      <div class="how-desc">AliExpress يشحن مباشرة لعنوان الزبون في رواندا بدون أي تدخل منك</div>
+      <div style="margin-top:10px;padding:5px 10px;background:rgba(34,197,94,.1);border-radius:20px;display:inline-block;font-size:11px;color:var(--green)">🤖 تلقائي 100%</div>
+    </div>
+  </div>
+
+  <div style="margin-top:28px;padding:20px 24px;background:var(--bg2);border:1px solid rgba(0,212,255,.15);border-radius:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+    <div style="font-size:32px">💡</div>
+    <div>
+      <div style="font-weight:700;color:#fff;font-size:15px;margin-bottom:4px">الخلاصة</div>
+      <div style="color:var(--muted);font-size:13px;line-height:1.8">الزبون يدفع مقدماً → تستلم الفلوس → تطلب من AliExpress في 3 دقائق → الشحن لرواندا تلقائياً. <strong style="color:#fff">ربحك = الفرق. لا مخزون. لا رأس مال.</strong></div>
+    </div>
+    <button class="btn-primary" style="margin-right:auto" onclick="showSection('catalog')">ابدأ الآن ←</button>
+  </div>
+</section>
+
+<!-- ══════ CATALOG ══════ -->
+<section id="catalog" class="section-hidden">
+  <div class="section-tag">🏪 الكتالوج</div>
+  <h2 class="section-title">اختر <span>قطعتك</span></h2>
+  <p class="section-sub">21 منتج مستورد من الصين بأسعار تنافسية</p>
+
+  <div class="cat-filters" id="cat-filters" style="margin-top:24px"></div>
+  <div class="cat-controls">
+    <input class="cat-search" id="cat-search" placeholder="🔍 ابحث عن منتج أو قطعة..." oninput="renderProducts()"/>
+    <select class="cat-select" id="car-filter" onchange="renderProducts()">
+      <option value="all">كل السيارات</option>
+      <option>Toyota Corolla</option><option>Toyota Hilux</option><option>Toyota RAV4</option>
+      <option>Suzuki Ertiga</option><option>Hyundai Sonata</option><option>Mitsubishi L200</option>
+      <option>Nissan X-Trail</option><option>Hyundai Tucson</option><option>Kia Sportage</option>
+    </select>
+    <select class="cat-select" id="sort-filter" onchange="renderProducts()">
+      <option value="popular">الأكثر مبيعاً</option>
+      <option value="price_low">السعر: الأقل</option>
+      <option value="price_high">السعر: الأعلى</option>
+      <option value="popular">الأعلى تقييماً</option>
+    </select>
+  </div>
+  <div style="color:var(--muted);font-size:12px;margin-bottom:14px" id="product-count"></div>
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<!-- ══════ CHAT ══════ -->
+<section id="chat" class="section-hidden">
+  <div class="section-tag">💬 تحدث معنا</div>
+  <h2 class="section-title">مساعد <span>ذكي</span> 24/7</h2>
+  <div class="chat-wrap" style="margin-top:28px">
+    <a class="chat-wa-banner" id="chat-wa-banner" href="#" target="_blank">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <div>
+        <div style="color:var(--wa);font-weight:700;font-size:13px">تواصل مباشر على WhatsApp</div>
+        <div style="color:var(--muted);font-size:11px;margin-top:2px">للطلبات الجدية — رد خلال دقائق</div>
+      </div>
+      <div style="margin-right:auto;color:var(--wa);font-size:18px">←</div>
+    </a>
+    <div class="chat-box">
+      <div class="chat-header">
+        <div class="chat-avatar">🤖</div>
+        <div>
+          <div style="font-weight:700;font-size:14px">مساعد AutoParts Rwanda</div>
+          <div style="font-size:10px;color:var(--green);display:flex;align-items:center;gap:4px"><span style="width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 2s infinite"></span>متصل الآن</div>
+        </div>
+      </div>
+      <div class="chat-msgs" id="chat-msgs"></div>
+      <div class="chat-quick" id="chat-quick">
+        <button class="quick-btn" onclick="sendQuick('أريد فلتر زيت Toyota')">فلتر زيت Toyota</button>
+        <button class="quick-btn" onclick="sendQuick('كم سعر تيل الفرامل؟')">سعر الفرامل؟</button>
+        <button class="quick-btn" onclick="sendQuick('أريد LED داخلي ملون')">LED ملون</button>
+        <button class="quick-btn" onclick="sendQuick('كيف أدفع MTN MoMo؟')">طريقة الدفع</button>
+        <button class="quick-btn" onclick="sendQuick('متى يصل الطلب؟')">وقت التسليم</button>
+      </div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="chat-input" placeholder="اكتب سؤالك هنا..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"/>
+        <button class="chat-send" id="chat-send" onclick="sendChat()">➤</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CART ══════ -->
+<section id="cart-section" class="section-hidden">
+  <div class="section-tag">🛒 سلة الطلبات</div>
+  <h2 class="section-title">طلباتك <span>جاهزة</span></h2>
+  <div class="cart-wrap" style="margin-top:28px" id="cart-content"></div>
+</section>
+
+<!-- ══════ PRODUCT MODAL ══════ -->
+<div class="modal-overlay" id="modal" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-img" id="modal-img">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ══════ FLOATING BUTTONS ══════ -->
+<div class="chat-float">
+  <div style="display:flex;align-items:center;gap:8px">
+    <span class="float-tooltip">تحدث معنا</span>
+    <button class="float-btn float-wa" id="float-wa" onclick="window.open('#')">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="footer-links">
+    <a onclick="showSection('hero')">الرئيسية</a>
+    <a onclick="showSection('catalog')">الكتالوج</a>
+    <a onclick="showSection('chat')">تحدث معنا</a>
+    <a onclick="showSection('how')">كيف يعمل؟</a>
+  </div>
+  <div>© 2026 AutoParts Rwanda · قطع غيار وإكسسوار مستوردة من الصين</div>
+  <div style="margin-top:8px;color:var(--muted);font-size:11px">دفع آمن عبر MTN MoMo · تسليم 15–25 يوم · ضمان استرجاع</div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════
+// CONFIG — غيّر هذا لبياناتك الحقيقية
+// ═══════════════════════════════════════════
+const WA = "250700000000"; // رقم WhatsApp رواندا بدون +
+
+// ═══════════════════════════════════════════
+// PRODUCT DATA
+// ═══════════════════════════════════════════
+const CATS=[
+  {id:"all",label:"الكل",icon:"🔧",color:"#00d4ff"},
+  {id:"brakes",label:"الفرامل",icon:"🛑",color:"#ef4444"},
+  {id:"filters",label:"الفلاتر",icon:"🌀",color:"#f97316"},
+  {id:"electrical",label:"الكهرباء",icon:"⚡",color:"#f59e0b"},
+  {id:"lights",label:"الإضاءة",icon:"💡",color:"#a78bfa"},
+  {id:"accessories",label:"الزينة",icon:"✨",color:"#ec4899"},
+  {id:"interior",label:"داخلي",icon:"🪑",color:"#22c55e"},
+  {id:"exterior",label:"خارجي",icon:"🚗",color:"#00d4ff"},
+  {id:"camera",label:"الكاميرات",icon:"📷",color:"#818cf8"},
+];
+
+const PRODS=[
+  {id:1,cat:"brakes",icon:"brake_pad",name:"تيل فرامل Toyota Corolla",nameEn:"Brake Pads Corolla",cars:["Toyota Corolla"],priceRWF:65000,priceCN:8,margin:"620%",rating:4.8,sold:234,badge:"🔥 الأكثر طلباً",deliveryDays:"18–25 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-toyota-corolla-brake-pads.html",specs:["Ceramic","ضمان 12 شهر","OEM متوافق"],desc:"تيل فرامل Ceramic لـ Toyota Corolla 2010–2023، أمامي وخلفي، متانة عالية في الطقس الحار."},
+  {id:2,cat:"brakes",icon:"brake_pad",name:"تيل فرامل Toyota Hilux",nameEn:"Brake Pads Hilux",cars:["Toyota Hilux"],priceRWF:85000,priceCN:12,margin:"580%",rating:4.7,sold:187,badge:"⭐ مميز",deliveryDays:"18–25 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-toyota-hilux-brake-pads.html",specs:["Semi-Metallic","4WD","ضمان 18 شهر"],desc:"تيل فرامل مقوّى لـ Hilux 4WD يتحمل الأحمال الثقيلة والطرق الوعرة."},
+  {id:3,cat:"brakes",icon:"brake_drum",name:"أسطوانة فرامل خلفية",nameEn:"Rear Brake Drum",cars:["Toyota Corolla","Suzuki Ertiga"],priceRWF:55000,priceCN:9,margin:"450%",rating:4.6,sold:98,badge:"",deliveryDays:"20–28 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-brake-drum-toyota.html",specs:["Cast Iron","قطر 200mm","ضمان 6 أشهر"],desc:"أسطوانة فرامل خلفية من الحديد الزهر لـ Corolla وErtiga 2008–2020."},
+  {id:4,cat:"filters",icon:"oil_filter",name:"فلتر زيت Toyota",nameEn:"Oil Filter Toyota",cars:["Toyota Corolla","Toyota Hilux","Toyota RAV4"],priceRWF:18000,priceCN:2.5,margin:"540%",rating:4.9,sold:521,badge:"🔥 أكثر مبيعاً",deliveryDays:"15–22 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-toyota-oil-filter.html",specs:["OEM: 90915-YZZD2","يُغيَّر 5k كم"],desc:"فلتر زيت OEM يمسك الشوائب 99.9%. لجميع موديلات Toyota."},
+  {id:5,cat:"filters",icon:"air_filter",name:"فلتر هواء Toyota Corolla",nameEn:"Air Filter Corolla",cars:["Toyota Corolla"],priceRWF:22000,priceCN:3.5,margin:"480%",rating:4.7,sold:312,badge:"⚡ توفير وقود",deliveryDays:"15–20 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-toyota-corolla-air-filter.html",specs:["OEM: 17801-0H010","High Flow"],desc:"فلتر هواء عالي التدفق، يحسن أداء المحرك ويوفر الوقود حتى 8%."},
+  {id:6,cat:"filters",icon:"fuel_filter",name:"فلتر وقود Suzuki Ertiga",nameEn:"Fuel Filter Suzuki",cars:["Suzuki Ertiga"],priceRWF:32000,priceCN:3.5,margin:"700%",rating:4.8,sold:156,badge:"✅ الأكثر توافقاً",deliveryDays:"15–22 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-suzuki-fuel-filter.html",specs:["OEM: 15410-M79F10","Inline"],desc:"فلتر وقود يحمي المحرك من الشوائب لـ Ertiga 2012–2024."},
+  {id:7,cat:"electrical",icon:"spark_plug",name:"شمعات إشعال Bosch Iridium",nameEn:"Spark Plugs Iridium",cars:["Toyota Corolla","Toyota RAV4","Suzuki Ertiga"],priceRWF:45000,priceCN:7,margin:"400%",rating:4.9,sold:445,badge:"⭐ Bosch",deliveryDays:"18–25 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-bosch-iridium-spark-plugs.html",specs:["Iridium","60k كم","4 شمعات"],desc:"شمعات Iridium تدوم 4× أطول، تحسن بدء التشغيل البارد."},
+  {id:8,cat:"electrical",icon:"jump_starter",name:"مساعد تشغيل 20,000mAh",nameEn:"Jump Starter",cars:["الكل"],priceRWF:75000,priceCN:15,margin:"350%",rating:4.6,sold:89,badge:"🆘 طوارئ",deliveryDays:"20–28 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-car-jump-starter.html",specs:["20,000mAh","2000A Peak","USB+C"],desc:"مساعد بدء تشغيل محمول، يشغل السيارة الميتة ويشحن الجوال."},
+  {id:9,cat:"lights",icon:"led_headlight",name:"مصابيح LED أمامية H4",nameEn:"LED H4 Headlight",cars:["Toyota Corolla","Toyota Hilux","Mitsubishi L200"],priceRWF:55000,priceCN:8,margin:"500%",rating:4.7,sold:378,badge:"💡 الأكثر مبيعاً",deliveryDays:"15–22 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-h4-led-headlight.html",specs:["100W","12,000LM","IP68"],desc:"مصابيح LED H4 تفوق العادية 5×، عمر 50,000 ساعة."},
+  {id:10,cat:"lights",icon:"led_rgb",name:"شريط LED RGB داخلي 16 لون",nameEn:"RGB Interior LED",cars:["الكل"],priceRWF:22000,priceCN:2,margin:"900%",rating:4.8,sold:892,badge:"🔥 تريند",deliveryDays:"12–18 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-rgb-car-interior-led.html",specs:["16 لون","ريموت+تطبيق","4×25cm"],desc:"شريط LED ملون تحت المقاعد والداشبورد. صور رائعة للسوشيال!"},
+  {id:11,cat:"lights",icon:"drl",name:"ضوء نهاري DRL LED",nameEn:"DRL Light",cars:["Toyota Corolla","Hyundai Tucson"],priceRWF:48000,priceCN:6,margin:"600%",rating:4.6,sold:203,badge:"🚗 ستايل",deliveryDays:"15–22 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-drl-led-light.html",specs:["Aluminum","IP67","80cm"],desc:"ضوء نهاري على المصد الأمامي، مظهر سيارات فارهة بسعر زهيد."},
+  {id:12,cat:"accessories",icon:"perfume",name:"معطر سيارة فاخر",nameEn:"Car Perfume",cars:["الكل"],priceRWF:8500,priceCN:0.8,margin:"900%",rating:4.9,sold:1245,badge:"💎 الأكثر مبيعاً",deliveryDays:"10–15 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-luxury-car-air-freshener.html",specs:["8ml","60 يوم","عود/لافندر/مسك"],desc:"معطر داشبورد فاخر. روائح: عود، لافندر، فانيلا، مسك. يدوم 60 يوم."},
+  {id:13,cat:"interior",icon:"phone_holder",name:"حامل جوال مغناطيسي",nameEn:"Phone Holder",cars:["الكل"],priceRWF:18000,priceCN:2,margin:"750%",rating:4.8,sold:2341,badge:"🔥 +2000 مبيعة",deliveryDays:"10–15 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-magnetic-car-phone-holder.html",specs:["360°","N52 مغناطيس","Vent+Dashboard"],desc:"حامل مغناطيسي يثبت في فتحة التهوية أو الداشبورد."},
+  {id:14,cat:"interior",icon:"seat_cover",name:"طقم أغطية مقاعد جلد",nameEn:"Seat Cover Set",cars:["Toyota Corolla","Suzuki Ertiga","Hyundai Tucson"],priceRWF:95000,priceCN:18,margin:"400%",rating:4.7,sold:156,badge:"👑 فاخر",deliveryDays:"18–25 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-leather-seat-covers.html",specs:["PU Leather","5 مقاعد","Universal"],desc:"أغطية جلد صناعي تحمي مقاعدك وتعطي مظهر الفئة الأولى."},
+  {id:15,cat:"interior",icon:"charger",name:"شاحن لاسلكي 15W",nameEn:"Wireless Charger",cars:["الكل"],priceRWF:42000,priceCN:6,margin:"500%",rating:4.8,sold:567,badge:"⚡ تقنية حديثة",deliveryDays:"12–18 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-wireless-car-charger-15w.html",specs:["15W Qi","iPhone+Samsung","LED"],desc:"شاحن لاسلكي 15W مع حامل، يشحن أثناء القيادة بدون كابلات."},
+  {id:16,cat:"exterior",icon:"wipers",name:"مساحات مطر سيليكون",nameEn:"Silicone Wipers",cars:["Toyota Corolla","Toyota Hilux","Nissan X-Trail"],priceRWF:28000,priceCN:3.5,margin:"600%",rating:4.7,sold:445,badge:"🌧️ موسم المطر",deliveryDays:"12–18 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-silicone-wiper-blades.html",specs:["Silicon","24\"+16\"","18 شهر"],desc:"مساحات سيليكون تدوم 3× أطول، صامتة ولا تترك خطوطاً."},
+  {id:17,cat:"exterior",icon:"polish",name:"طقم تلميع وإزالة خدوش",nameEn:"Polish Kit",cars:["الكل"],priceRWF:35000,priceCN:3.5,margin:"800%",rating:4.8,sold:334,badge:"✨ يبهر",deliveryDays:"12–18 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-car-polish-wax-kit.html",specs:["5 قطع","خدوش خفيفة","3-4 سيارات"],desc:"طقم تلميع كامل: مزيل خدوش + واكس + إسفنج. لمعان كالمرآة."},
+  {id:18,cat:"camera",icon:"cam_rear",name:"كاميرا خلفية ليلية HD",nameEn:"Rear Camera",cars:["الكل"],priceRWF:58000,priceCN:9,margin:"450%",rating:4.8,sold:289,badge:"📷 أمان",deliveryDays:"15–22 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-backup-camera-night-vision.html",specs:["1080P","170°","رؤية ليلية","IP69"],desc:"كاميرا خلفية تشتغل تلقائياً عند الرجوع، رؤية ليلية واضحة."},
+  {id:19,cat:"camera",icon:"dashcam",name:"داش كام 4K أمامي وخلفي",nameEn:"4K Dash Cam",cars:["الكل"],priceRWF:125000,priceCN:25,margin:"350%",rating:4.9,sold:134,badge:"🎥 4K",deliveryDays:"18–25 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-4k-dual-dash-cam.html",specs:["4K+1080P","WiFi+GPS","3.5\" IPS"],desc:"داش كام مزدوج 4K مع WiFi وGPS، يسجل رحلاتك ويتصل بتطبيق الجوال."},
+  {id:20,cat:"camera",icon:"cam360",name:"كاميرا 360° بانورامية",nameEn:"360 Camera",cars:["Toyota RAV4","Nissan X-Trail","Hyundai Tucson"],priceRWF:185000,priceCN:35,margin:"400%",rating:4.7,sold:67,badge:"🌐 360°",deliveryDays:"20–28 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-360-surround-camera.html",specs:["4 كاميرات","1080P","Bird-Eye"],desc:"نظام 360° يُظهر السيارة من الأعلى مثل SUV الفارهة."},
+  {id:21,cat:"electrical",icon:"abs_module",name:"جهاز ABS Sonata 2012 Hybrid",nameEn:"ABS Module Sonata",cars:["Hyundai Sonata"],priceRWF:550000,priceCN:110,margin:"300%",rating:4.7,sold:23,badge:"🔧 نادر",deliveryDays:"20–28 يوم",aliUrl:"https://www.aliexpress.com/w/wholesale-58920-4R000-abs-sonata.html",specs:["OEM: 58920-4R000","Pump+Module","يحتاج برمجة"],desc:"جهاز ABS كامل لـ Sonata 2012 Hybrid. OEM: 58920-4R000. يحتاج برمجة GDS عند التركيب."},
+];
+
+// ═══════════════════════════════════════════
+// SVG ILLUSTRATIONS
+// ═══════════════════════════════════════════
+function getSVG(type,color="#00d4ff"){
+  const d="#0d1626",s=`width="200" height="160" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg"`;
+  const m={
+    brake_pad:`<svg ${s}><rect width="200" height="160" fill="${d}"/><rect x="55" y="28" width="90" height="104" rx="8" fill="#1a2a40" stroke="${color}" stroke-width="1.5"/><circle cx="100" cy="80" r="24" fill="none" stroke="${color}" stroke-width="3"/><circle cx="100" cy="80" r="10" fill="${color}" opacity=".25"/><rect x="84" y="75" width="32" height="10" rx="3" fill="${color}" opacity=".85"/><text x="100" y="150" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">Brake Pad</text></svg>`,
+    brake_drum:`<svg ${s}><rect width="200" height="160" fill="${d}"/><circle cx="100" cy="78" r="52" fill="#1a2a40" stroke="${color}" stroke-width="2"/><circle cx="100" cy="78" r="36" fill="${d}" stroke="${color}" stroke-width="1.5"/><circle cx="100" cy="78" r="18" fill="#1a2a40" stroke="${color}" stroke-width="1" stroke-dasharray="3,3"/><circle cx="100" cy="78" r="6" fill="${color}"/>${[0,60,120,180,240,300].map(a=>`<circle cx="${(100+42*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(78+42*Math.sin(a*Math.PI/180)).toFixed(1)}" r="4" fill="${color}" opacity=".6"/>`).join('')}<text x="100" y="150" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">Brake Drum</text></svg>`,
+    oil_filter:`<svg ${s}><rect width="200" height="160" fill="${d}"/><rect x="70" y="25" width="60" height="100" rx="30" fill="#1a2a40" stroke="${color}" stroke-width="2"/><rect x="80" y="20" width="40" height="12" rx="6" fill="${color}" opacity=".8"/>${[45,60,75,90,105].map(y=>`<line x1="78" y1="${y}" x2="122" y2="${y}" stroke="${color}" stroke-width="1" opacity=".4"/>`).join('')}<text x="100" y="150" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">Oil Filter</text></svg>`,
+    air_filter:`<svg ${s}><rect width="200" height="160" fill="${d}"/><rect x="30" y="44" width="140" height="72" rx="10" fill="#1a2a40" stroke="${color}" stroke-width="2"/><rect x="40" y="36" width="120" height="12" rx="6" fill="${color}" opacity=".55"/><rect x="40" y="108" width="120" height="10" rx="5" fill="${color}" opacity=".55"/>${[50,62,74,86,98,110].map(y=>`<line x1="42" y1="${y}" x2="158" y2="${y}" stroke="${color}" stroke-width="1" opacity=".3"/>`).join('')}<text x="100" y="150" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">Air Filter</text></svg>`,
+    fuel_filter:`<svg ${s}><rect width="200" height="160" fill="${d}"/><rect x="78" y="20" width="44" height="98" rx="22" fill="#1a2a40" stroke="${color}" stroke-width="2"/><circle cx="100" cy="20" r="7" fill="${color}" opacity=".7"/><circle cx="100" cy="118" r="7" fill="${color}" opacity=".7"/>${[42,57,72,87,100].map(y=>`<line x1="86" y1="${y}" x2="114" y2="${y}" stroke="${color}" stroke-width="1" opacity=".4"/>`).join('')}<text x="100" y="150" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">Fuel Filter</text></svg>`,
+    spark_plug:`<svg ${s}><rect width="200" height="160" fill="${d}"/>${[48,78,108,138].map(x=>`<rect x="${x-8}" y="18" width="16" height="82" rx="3" fill="#1a2a40" stroke="${color}" stroke-width="1.5"/><rect x="${x-6}" y="26" width="12" height="14" rx="1" fill="${color}" opacity=".45"/><line x1="${x}" y1="100" x2="${x}" y2="128" stroke="${color}" stroke-width="3"/><circle cx="${x}" cy="133" r="5" fill="${color}" opacity=".8"/>`).join('')}<text x="100" y="152" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">Spark Plugs</text></svg>`,
+    jump_starter:`<svg ${s}><rect width="200" height="160" fill="${d}"/><rect x="45" y="34" width="110" height="82" rx="12" fill="#1a2a40" stroke="${color}" stroke-width="2"/><rect x="80" y="22" width="40" height="16" rx="5" fill="${color}" opacity=".8"/><rect x="56" y="48" width="38" height="52" rx="6" fill="${d}" stroke="${color}" stroke-width="1.5"/><text x="75" y="79" text-anchor="middle" fill="${color}" font-size="22">⚡</text><rect x="108" y="53" width="34" height="22" rx="5" fill="#1e3a1e" stroke="#22c55e" stroke-width="1.5"/><text x="125" y="68" text-anchor="middle" fill="#22c55e" font-size="10" font-family="sans-serif">100%</text><line x1="40" y1="78" x2="18" y2="95" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/><line x1="40" y1="92" x2="18" y2="75" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/><text x="100" y="150" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">Jump Starter</text></svg>`,
+    led_headlight:`<svg ${s}><rect width="200" height="160" fill="${d}"/><ellipse cx="100" cy="78" rx="62" ry="52" fill="#1a2a40" stroke="${color}" stroke-width="2"/><ellipse cx="100" cy="78" rx="44" ry="36" fill="${d}" stroke="${color}" stroke-width="1" stroke-dasharray="3,2"/>${[...Array(8)].map((_,i)=>{const a=(i*45-90)*Math.PI/180;return`<line x1="${(100+22*Math.cos(a)).toFixed(1)}" y1="${(78+22*Math.sin(a)).toFixed(1)}" x2="${(100+50*Math.cos(a)).toFixed(1)}" y2="${(78+50*Math.sin(a)).toFixed(1)}" stroke="${color}" stroke-width="1.5" opacity=".65"/>`}).join('')}<circle cx="100" cy="78" r="17" fill="${color}" opacity=".9"/><circle cx="100" cy="78" r="8" fill="#fff" opacity=".9"/><text x="100" y="150" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">LED H4</text></svg>`,
+    led_rgb:`<svg ${s}><rect width="200" height="160" fill="${d}"/><rect x="18" y="66" width="164" height="28" rx="14" fill="#1a2a40" stroke="${color}" stroke-width="1.5"/>${["#f87171","#fb923c","#fbbf24","#4ade80","#22d3ee","#818cf8","#f472b6","#fff"].map((c,i)=>`<circle cx="${33+i*20}" cy="80" r="8" fill="${c}" opacity=".85"/>`).join('')}<rect x="84" y="32" width="32" height="30" rx="7" fill="#1a2a40" stroke="${color}" stroke-width="1.5"/><text x="100" y="53" text-anchor="middle" fill="${color}" font-size="15">📡</text>${[...Array(5)].map((_,i)=>`<line x1="100" y1="62" x2="${70+i*15}" y2="66" stroke="${color}" stroke-width="1" opacity=".45"/>`).join('')}<text x="100" y="150" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">RGB LED</text></svg>`,
+    drl:`<svg ${s}><rect width="200" height="160" fill="${d}"/><rect x="22" y="60" width="156" height="40" rx="6" fill="#1a2a40" stroke="${color}" stroke-width="2"/>${[...Array(12)].map((_,i)=>`<rect x="${30+i*12}" y="66" width="9" height="28" rx="2" fill="${color}" opacity="${(0.35+i*0.05).toFixed(2)}"/>`).join('')}<path d="M22 60 L178 60 L188 46 L12 46 Z" fill="#1a2a40" stroke="${color}" stroke-width="1" opacity=".45"/><text x="100" y="150" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">DRL Light</text></svg>`,
+    perfume:`<svg ${s}><rect width="200" height="160" fill="${d}"/><rect x="72" y="44" width="56" height="82" rx="10" fill="#1a2a40" stroke="${color}" stroke-width="2"/><rect x="82" y="30" width="36" height="18" rx="6" fill="#1a2a40" stroke="${color}" stroke-width="1.5"/><rect x="93" y="20" width="14" height="14" rx="3" fill="${color}" opacity=".8"/><path d="M82 54 Q100 48 118 54 Q118 120 100 124 Q82 120 82 54" fill="${color}" opacity=".08" stroke="${color}" stroke-width="1"/><text x="100" y="150" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">Car Perfume</text></svg>`,
+    phone_holder:`<svg ${s}><rect width="200" height="160" fill="${d}"/><rect x="76" y="24" width="48" height="88" rx="9" fill="#1a2a40" stroke="${color}" stroke-width="2"/><rect x="82" y="32" width="36" height="62" rx="4" fill="${d}" stroke="${color}" stroke-width="1"/><circle cx="100" cy="100" r="5" fill="${color}" opacity=".6"/><rect x="93" y="110" width="14" height="20" rx="3" fill="#1a2a40" stroke="${color}" stroke-width="1.5"/><rect x="88" y="128" width="24" height="8" rx="4" fill="${color}" opacity=".5"/><circle cx="100" cy="63" r="13" fill="${color}" opacity=".18" stroke="${color}" stroke-width="1.5"/><path d="M94 63 L98 56 L110 63 L98 70 Z" fill="${color}" opacity=".85"/><text x="100" y="150" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">Phone Holder</text></svg>`,
+    seat_cover:`<svg ${s}><rect width="200" height="160" fill="${d}"/><rect x="28" y="33" width="144" height="97" rx="12" fill="#1a2a40" stroke="${color}" stroke-width="2"/><rect x="40" y="43" width="57" height="77" rx="8" fill="${d}" stroke="${color}" stroke-width="1.5"/><rect x="103" y="43" width="57" height="77" rx="8" fill="${d}" stroke="${color}" stroke-width="1.5"/>${[54,66,78,90,102,112].map(y=>`<line x1="45" y1="${y}" x2="92" y2="${y}" stroke="${color}" stroke-width="1" opacity=".28"/><line x1="108" y1="${y}" x2="155" y2="${y}" stroke="${color}" stroke-width="1" opacity=".28"/>`).join('')}<text x="100" y="150" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">Seat Cover</text></svg>`,
+    charger:`<svg ${s}><rect width="200" height="160" fill="${d}"/><rect x="58" y="38" width="84" height="68" rx="13" fill="#1a2a40" stroke="${color}" stroke-width="2"/><circle cx="100" cy="72" r="24" fill="${d}" stroke="${color}" stroke-width="2"/><path d="M98 57 L91 74 L100 74 L96 90 L110 71 L100 71 Z" fill="${color}" opacity=".9"/><rect x="74" y="106" width="52" height="8" rx="4" fill="${color}" opacity=".35"/><text x="100" y="150" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">Wireless 15W</text></svg>`,
+    wipers:`<svg ${s}><rect width="200" height="160" fill="${d}"/><rect x="22" y="63" width="156" height="34" rx="17" fill="#1a2a40" stroke="${color}" stroke-width="2"/>${[...Array(9)].map((_,i)=>`<rect x="${30+i*17}" y="69" width="10" height="22" rx="2" fill="${color}" opacity=".5"/>`).join('')}<path d="M100 63 Q145 28 168 63" fill="none" stroke="${color}" stroke-width="2" opacity=".38" stroke-dasharray="5,3"/><path d="M100 63 Q55 28 32 63" fill="none" stroke="${color}" stroke-width="2" opacity=".38" stroke-dasharray="5,3"/><text x="100" y="150" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">Wipers</text></svg>`,
+    polish:`<svg ${s}><rect width="200" height="160" fill="${d}"/><rect x="52" y="28" width="48" height="94" rx="8" fill="#1a2a40" stroke="${color}" stroke-width="1.5"/><rect x="62" y="36" width="28" height="52" rx="4" fill="${d}" stroke="${color}" stroke-width="1" opacity=".5"/><rect x="108" y="42" width="40" height="64" rx="22" fill="#1a2a40" stroke="#ec4899" stroke-width="1.5"/><ellipse cx="128" cy="74" rx="16" ry="20" fill="#ec4899" opacity=".12"/><text x="100" y="150" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">Polish Kit</text></svg>`,
+    cam_rear:`<svg ${s}><rect width="200" height="160" fill="${d}"/><rect x="52" y="43" width="96" height="74" rx="11" fill="#1a2a40" stroke="${color}" stroke-width="2"/><circle cx="100" cy="80" r="26" fill="${d}" stroke="${color}" stroke-width="2"/><circle cx="100" cy="80" r="16" fill="#0a0f1a" stroke="${color}" stroke-width="1.5"/><circle cx="100" cy="80" r="7" fill="${color}" opacity=".85"/><circle cx="107" cy="73" r="3" fill="#fff" opacity=".6"/><rect x="58" y="48" width="13" height="9" rx="2" fill="#ef4444" opacity=".7"/><text x="100" y="150" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">Rear Camera</text></svg>`,
+    dashcam:`<svg ${s}><rect width="200" height="160" fill="${d}"/><rect x="36" y="38" width="128" height="80" rx="9" fill="#1a2a40" stroke="${color}" stroke-width="2"/><rect x="48" y="48" width="80" height="60" rx="5" fill="#0a1628" stroke="${color}" stroke-width="1"/><circle cx="152" cy="65" r="13" fill="${d}" stroke="${color}" stroke-width="1.5"/><circle cx="152" cy="65" r="7" fill="${color}" opacity=".65"/><rect x="53" y="53" width="70" height="50" rx="3" fill="#0d1f38"/>${[63,75,87].map(y=>`<line x1="57" y1="${y}" x2="119" y2="${y}" stroke="${color}" stroke-width="1" opacity=".28"/>`).join('')}<text x="100" y="150" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">Dash Cam 4K</text></svg>`,
+    cam360:`<svg ${s}><rect width="200" height="160" fill="${d}"/><ellipse cx="100" cy="78" rx="58" ry="52" fill="#1a2a40" stroke="${color}" stroke-width="1.5" stroke-dasharray="4,2"/><ellipse cx="100" cy="78" rx="36" ry="32" fill="${d}" stroke="${color}" stroke-width="2"/><ellipse cx="100" cy="78" rx="18" ry="16" fill="${color}" opacity=".14"/>${[0,90,180,270].map(a=>{const r=a*Math.PI/180;return`<rect x="${(100+34*Math.cos(r)-7).toFixed(1)}" y="${(78+34*Math.sin(r)-5).toFixed(1)}" width="14" height="10" rx="3" fill="#1a2a40" stroke="${color}" stroke-width="1.5"/><circle cx="${(100+34*Math.cos(r)).toFixed(1)}" cy="${(78+34*Math.sin(r)).toFixed(1)}" r="4" fill="${color}" opacity=".85"/>`}).join('')}<text x="100" y="150" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">360° Camera</text></svg>`,
+    abs_module:`<svg ${s}><rect width="200" height="160" fill="${d}"/><rect x="32" y="33" width="136" height="94" rx="11" fill="#1a2a40" stroke="${color}" stroke-width="2"/><rect x="45" y="46" width="110" height="68" rx="7" fill="${d}" stroke="${color}" stroke-width="1" stroke-dasharray="3,2"/><text x="100" y="86" text-anchor="middle" fill="${color}" font-size="18" font-family="Arial,sans-serif" font-weight="bold">ABS</text>${[62,100,138].map(x=>`<rect x="${x-8}" y="104" width="16" height="18" rx="3" fill="#1a2a40" stroke="${color}" stroke-width="1.5"/><circle cx="${x}" cy="120" r="4" fill="${color}" opacity=".7"/>`).join('')}<path d="M45 92 Q72 76 100 92 Q128 108 155 92" fill="none" stroke="${color}" stroke-width="1.5" opacity=".45"/><text x="100" y="150" text-anchor="middle" fill="${color}" font-size="11" font-family="Cairo,sans-serif" opacity=".6">ABS Module</text></svg>`,
+  };
+  return m[type]||`<svg ${s}><rect width="200" height="160" fill="${d}"/><text x="100" y="88" text-anchor="middle" font-size="48">🔧</text></svg>`;
+}
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let activeCat="all", cart=[], chatHistory=[
+  {role:"user",content:"مرحباً"},
+  {role:"assistant",content:"مرحباً! 🚗 أنا مساعدك في AutoParts Rwanda.\n\nأخبرني بنوع سيارتك وما تحتاجه وسأساعدك فوراً! 💬"}
+], chatBusy=false;
+
+const CHAT_SYS=`أنت مساعد مبيعات AutoParts Rwanda لقطع غيار وإكسسوار السيارات. ردودك دائماً بالعربي.
+مهمتك:
+1. تسأل عن نوع وسنة السيارة وتقترح المنتج المناسب
+2. تذكر السعر بـ RWF وفترة التسليم 15–25 يوم
+3. تأخذ اسم الزبون وعنوانه ورقم MTN MoMo بعد اتفاق السعر
+4. تؤكد الطلب برقم #RW2026-XXXX عشوائي
+5. الدفع 100% مقدماً عبر MTN MoMo فقط
+كن ودوداً وسريعاً. إذا سأل عن منتج غير موجود قل ستوفره خلال 5 أيام.`;
+
+// ═══════════════════════════════════════════
+// NAV & SECTION SWITCHING
+// ═══════════════════════════════════════════
+function showSection(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.add('section-hidden'));
+  document.getElementById(id).classList.remove('section-hidden');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='catalog') renderCategories();
+  if(id==='cart-section') renderCart();
+  if(id==='chat') renderChatMsgs();
+}
+
+// ═══════════════════════════════════════════
+// WHATSAPP LINKS
+// ═══════════════════════════════════════════
+function waLink(msg){return`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`}
+function initWA(){
+  const base=waLink("مرحبا، أريد أستفسر عن قطع غيار");
+  document.getElementById('wa-main').href=base;
+  document.getElementById('chat-wa-banner').href=base;
+  document.getElementById('float-wa').onclick=()=>window.open(base,'_blank');
+}
+
+// ═══════════════════════════════════════════
+// CATEGORIES
+// ═══════════════════════════════════════════
+function renderCategories(){
+  const el=document.getElementById('cat-filters');
+  el.innerHTML=CATS.map(c=>`<button class="cat-filter${activeCat===c.id?' on':''}" onclick="setCat('${c.id}')" style="${activeCat===c.id?`color:${c.color};border-color:${c.color}44;background:${c.color}15`:''}">${c.icon} ${c.label}</button>`).join('');
+  renderProducts();
+}
+function setCat(id){activeCat=id;renderCategories();}
+
+// ═══════════════════════════════════════════
+// PRODUCTS
+// ═══════════════════════════════════════════
+function renderProducts(){
+  const search=(document.getElementById('cat-search')?.value||'').toLowerCase();
+  const car=document.getElementById('car-filter')?.value||'all';
+  const sort=document.getElementById('sort-filter')?.value||'popular';
+  let list=PRODS.filter(p=>{
+    const mc=activeCat==='all'||p.cat===activeCat;
+    const mv=car==='all'||p.cars.includes(car)||p.cars.includes('الكل');
+    const ms=!search||p.name.includes(search)||p.nameEn.toLowerCase().includes(search);
+    return mc&&mv&&ms;
+  }).sort((a,b)=>sort==='price_low'?a.priceRWF-b.priceRWF:sort==='price_high'?b.priceRWF-a.priceRWF:sort==='rating'?b.rating-a.rating:b.sold-a.sold);
+  document.getElementById('product-count').textContent=`${list.length} منتج`;
+  const cat=(id)=>CATS.find(c=>c.id===id)||CATS[0];
+  document.getElementById('products-grid').innerHTML=list.map((p,i)=>{
+    const cc=cat(p.cat).color;
+    const inCart=cart.find(x=>x.id===p.id);
+    return`<div class="product-card" style="animation-delay:${i*.04}s">
+      <div class="product-img" onclick="openModal(${p.id})">${getSVG(p.icon,cc)}
+        ${p.badge?`<div class="product-badge">${p.badge}</div>`:''}
+
+      </div>
+      <div class="product-body">
+        <div class="product-name" onclick="openModal(${p.id})">${p.name}</div>
+        <div><span class="product-stars">${'★'.repeat(Math.floor(p.rating))}<span style="opacity:.3">${'★'.repeat(5-Math.floor(p.rating))}</span></span><span class="product-sold">${p.sold.toLocaleString()} مبيعة</span></div>
+        <div class="product-cars">${p.cars.slice(0,2).map(c=>`<span class="product-car-tag">${c}</span>`).join('')}${p.cars.length>2?`<span style="font-size:9px;color:var(--muted)">+${p.cars.length-2}</span>`:''}</div>
+        <div class="product-footer">
+          <div><div class="product-price">${p.priceRWF.toLocaleString()}</div><div class="product-price-sub">RWF</div></div>
+          <div class="product-actions">
+            <a class="btn-wa-sm" href="${waLink(`مرحبا، أريد أستفسر عن: ${p.name}\nالسعر: ${p.priceRWF.toLocaleString()} RWF`)}" target="_blank">WA</a>
+            <button class="btn-add${inCart?' added':''}" onclick="toggleCart(${p.id})">${inCart?'✓':'+ أضف'}</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════════
+function openModal(id){
+  const p=PRODS.find(x=>x.id===id);
+  const cc=CATS.find(c=>c.id===p.cat)?.color||'#00d4ff';
+  document.getElementById('modal-img').innerHTML=getSVG(p.icon,cc)+`${p.badge?`<div class="product-badge" style="position:absolute;top:12px;right:12px">${p.badge}</div>`:''}<div style="position:absolute;top:12px;left:12px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);color:#22c55e;font-size:11px;padding:3px 9px;border-radius:20px;font-weight:700">+${p.margin}</div><button class="modal-close" onclick="closeModal()">✕</button>`;
+  document.getElementById('modal-body').innerHTML=`
+    <h2 style="font-size:17px;font-weight:900;margin-bottom:8px">${p.name}</h2>
+    <div style="margin-bottom:12px"><span style="color:var(--gold);font-size:13px">${'★'.repeat(Math.floor(p.rating))}</span> <span style="color:var(--muted);font-size:11px">${p.rating} · ${p.sold.toLocaleString()} مبيعة</span></div>
+    <p style="color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:16px">${p.desc}</p>
+    <div style="margin-bottom:14px">${p.specs.map(s=>`<span class="spec-tag">✓ ${s}</span>`).join('')}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px">${p.cars.map(c=>`<span style="padding:3px 10px;background:${cc}12;border-radius:20px;color:${cc};font-size:11px">${c}</span>`).join('')}</div>
+    <div class="delivery-bar"><span style="color:var(--gold);font-size:12px">🚢 وقت التسليم</span><span style="font-weight:700">${p.deliveryDays}</span></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <div><div style="color:var(--green);font-size:24px;font-weight:900">${p.priceRWF.toLocaleString()}</div><div style="color:var(--muted);font-size:11px">RWF</div></div>
+    </div>
+    <div class="modal-actions">
+      <a class="btn-ali" href="${p.aliUrl}" target="_blank">🛒 AliExpress</a>
+      <a class="btn-order" href="${waLink(`مرحبا، أريد أطلب:\n${p.name}\nالسعر: ${p.priceRWF.toLocaleString()} RWF\nوقت التسليم: ${p.deliveryDays}`)}" target="_blank">📱 اطلب الآن</a>
+    </div>`;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';}
+
+// ═══════════════════════════════════════════
+// CART
+// ═══════════════════════════════════════════
+function toggleCart(id){
+  const p=PRODS.find(x=>x.id===id);
+  if(cart.find(x=>x.id===id)) cart=cart.filter(x=>x.id!==id);
+  else cart.push(p);
+  updateCartBadge();
+  renderProducts();
+}
+function updateCartBadge(){
+  document.getElementById('cart-count').textContent=cart.length?`(${cart.length})`:'';
+}
+function renderCart(){
+  const el=document.getElementById('cart-content');
+  if(!cart.length){
+    el.innerHTML=`<div class="cart-empty"><div style="font-size:52px;margin-bottom:16px">🛒</div><div style="font-size:15px;margin-bottom:20px">السلة فارغة</div><button class="btn-primary" onclick="showSection('catalog')">تصفح الكتالوج</button></div>`;
+    return;
+  }
+  const total=cart.reduce((s,p)=>s+p.priceRWF,0);
+  const orderMsg=`مرحبا، أريد أطلب:\n${cart.map(p=>`- ${p.name}: ${p.priceRWF.toLocaleString()} RWF`).join('\n')}\n\nالإجمالي: ${total.toLocaleString()} RWF`;
+  el.innerHTML=cart.map(p=>{
+    const cc=CATS.find(c=>c.id===p.cat)?.color||'#00d4ff';
+    return`<div class="cart-item">
+      <div class="cart-thumb">${getSVG(p.icon,cc)}</div>
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:13px">${p.name}</div>
+        <div style="color:var(--green);font-weight:900;font-size:14px;margin-top:3px">${p.priceRWF.toLocaleString()} RWF</div>
+        <div style="color:var(--muted);font-size:11px">🚢 ${p.deliveryDays}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <a class="btn-wa-sm" href="${waLink(`مرحبا، أريد أستفسر عن: ${p.name}`)}" target="_blank" style="text-align:center">WA</a>
+        <button onclick="toggleCart(${p.id});renderCart()" style="padding:6px 10px;border-radius:8px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#ef4444;font-size:11px;cursor:pointer;font-family:Cairo,sans-serif">حذف</button>
+      </div>
+    </div>`;
+  }).join('')+`<div class="cart-summary">
+    <div style="display:flex;justify-content:space-between;margin-bottom:12px"><span style="color:var(--muted)">الإجمالي (${cart.length} منتج)</span><span style="color:var(--green);font-weight:900;font-size:20px">${total.toLocaleString()} RWF</span></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:18px;color:var(--muted);font-size:12px"><span>الشحن</span><span>مشمول في السعر</span></div>
+    <a href="${waLink(orderMsg)}" target="_blank" style="display:block;width:100%;padding:14px;border-radius:12px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-size:15px;font-weight:900;text-align:center;text-decoration:none;font-family:Cairo,sans-serif">
+      <svg style="width:16px;height:16px;vertical-align:middle;margin-left:6px" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      أرسل الطلب كاملاً على WhatsApp
+    </a>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════
+// CHAT
+// ═══════════════════════════════════════════
+function renderChatMsgs(){
+  const el=document.getElementById('chat-msgs');
+  el.innerHTML=chatHistory.map(m=>`
+    <div class="chat-msg ${m.role==='user'?'user':''}">
+      <div class="chat-icon ${m.role==='user'?'user':'bot'}">${m.role==='user'?'👤':'🤖'}</div>
+      <div class="chat-bubble ${m.role==='user'?'user':'bot'}">${m.content.replace(/\n/g,'<br>')}</div>
+    </div>`).join('');
+  el.scrollTop=el.scrollHeight;
+}
+function addTyping(){
+  const el=document.getElementById('chat-msgs');
+  const div=document.createElement('div');
+  div.className='chat-msg';div.id='typing-indicator';
+  div.innerHTML=`<div class="chat-icon bot">🤖</div><div class="chat-bubble bot" style="display:flex;gap:5px;align-items:center">${[0,1,2].map(i=>`<span class="typing-dot" style="animation-delay:${i*.2}s"></span>`).join('')}</div>`;
+  el.appendChild(div);el.scrollTop=el.scrollHeight;
+}
+function removeTyping(){document.getElementById('typing-indicator')?.remove();}
+
+async function sendChat(){
+  const input=document.getElementById('chat-input');
+  const t=input.value.trim();
+  if(!t||chatBusy) return;
+  input.value='';chatBusy=true;
+  document.getElementById('chat-send').disabled=true;
+  chatHistory.push({role:'user',content:t});
+  renderChatMsgs();addTyping();
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:CHAT_SYS,messages:chatHistory.slice(-20)})});
+    const data=await res.json();
+    const reply=data.content?.[0]?.text||'عذراً، خطأ. حاول مجدداً.';
+    chatHistory.push({role:'assistant',content:reply});
+  }catch{chatHistory.push({role:'assistant',content:'⚠️ خطأ في الاتصال. تحقق من الإنترنت.'});}
+  removeTyping();renderChatMsgs();
+  chatBusy=false;document.getElementById('chat-send').disabled=false;
+}
+function sendQuick(t){document.getElementById('chat-input').value=t;sendChat();}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  initWA();
+  renderChatMsgs();
+  // Initial hero visible
+  document.getElementById('hero').classList.remove('section-hidden');
+});
+</script>
+</body>
+</html>
